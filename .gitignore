@@ -1,0 +1,25 @@
+backend/venv310/
+backend/__pycache__/
+backend/*.pyc
+backend/speech.mp3
+*.h5
+plant-disease-frontend/node_modules/
+plant-disease-frontend/build/
+.env
+
+# Environment and secrets
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+venv310/
+
+# Node
+node_modules/
+
+# IDE
+.vscode/
+

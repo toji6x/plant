@@ -1,0 +1,6 @@
+venv310
+__pycache__
+*.pyc
+*.h5
+speech.mp3
+.env
