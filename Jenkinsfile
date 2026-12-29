@@ -1,3 +1,4 @@
+
 pipeline {
   agent any
 
@@ -14,25 +15,25 @@ pipeline {
 
     stage('Build Docker Images') {
       steps {
-        bat 'docker compose build'
+        sh 'docker compose build'
       }
     }
 
     stage('Deploy Containers') {
       steps {
         withCredentials([string(credentialsId: 'gemini-api-key', variable: 'GEMINI_API_KEY')]) {
-          bat 'docker compose up -d --remove-orphans'
+          sh 'docker compose up -d --remove-orphans'
         }
       }
     }
 
     stage('Health Check') {
       steps {
-        powershell '''
-          Start-Sleep -Seconds 5
-          Invoke-WebRequest -Uri "http://localhost:8000/docs" -UseBasicParsing | Out-Null
-          Invoke-WebRequest -Uri "http://localhost:3000" -UseBasicParsing | Out-Null
-          Write-Host "Both services are up!"
+        sh '''
+          sleep 5
+          curl -f http://localhost:8000/docs
+          curl -f http://localhost:3000
+          echo "Both services are up!"
         '''
       }
     }
@@ -40,7 +41,7 @@ pipeline {
 
   post {
     always {
-      bat 'docker image prune -f'
+      sh 'docker image prune -f'
     }
   }
 }
