@@ -33,16 +33,31 @@ pipeline {
     }
 
     stage('Health Check') {
-      steps {
-        sh '''
-          sleep 5
-          curl -f http://localhost:8000/docs
-          curl -f http://localhost:3000
-          echo "Both services are up!"
-        '''
-      }
-    }
+  steps {
+    sh '''
+      echo "Checking backend..."
+
+      for i in $(seq 1 12); do
+        if curl -fsS http://backend:8000/docs; then
+          echo "Backend is healthy!"
+          break
+        fi
+
+        if [ "$i" -eq 12 ]; then
+          echo "Backend health check failed!"
+          exit 1
+        fi
+
+        sleep 5
+      done
+
+      echo "Checking frontend..."
+      curl -f http://frontend:80
+
+      echo "Both services are up!"
+    '''
   }
+}
 
   post {
     always {
