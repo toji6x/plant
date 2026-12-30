@@ -21,8 +21,13 @@ pipeline {
 
     stage('Deploy Containers') {
       steps {
-        withCredentials([string(credentialsId: 'gemini-api-key', variable: 'GEMINI_API_KEY')]) {
-          sh 'docker compose up -d --remove-orphans'
+        withCredentials([
+          string(
+            credentialsId: 'gemini-api-key',
+            variable: 'GEMINI_API_KEY'
+          )
+        ]) {
+          sh 'docker compose up -d backend frontend'
         }
       }
     }
